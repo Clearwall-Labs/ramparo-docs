@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Ramparo: defense in depth for your PC</title>
+<meta name="description" content="Checks your Windows PC, router, browsers and known data breaches, and explains in plain language what matters most. In alpha; no public release yet.">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header>
+  <a class="brand" href="#main"><img src="images/logo.svg" width="32" height="32" alt="">Ramparo</a>
+  <nav aria-label="Main">
+    <a href="#features">Features</a>
+    <a href="#security">Security</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://github.com/Clearwall-Labs/ramparo-docs">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero">
+  <h1>Your PC has walls. <span>Ramparo finds the gaps.</span></h1>
+  <p><em>Defense in depth for your PC, your network and your life online.</em></p>
+  <p>Windows has strong protection built in, but much of it is switched off or buried in settings. And your PC is only one layer. Ramparo checks them all:</p>
+  <ul>
+    <li><strong>Your PC:</strong> Microsoft Defender, Windows security settings, out-of-support software and new startup items</li>
+    <li><strong>Your network:</strong> apps that open doors on your router by themselves, and a detailed, read-only audit of UniFi routers</li>
+    <li><strong>Your life online:</strong> risky browser extensions, and emails or passwords exposed in known breaches</li>
+  </ul>
+  <p>It tells you in plain language what matters most, and can fix many PC settings with a few clicks. You see every change first, and each one comes with an undo. Strict rules can run in test mode, so you know what they'd block before they block it. And if Ramparo can't check something, it says so. It never says OK for something it couldn't read.</p>
+  <p>No account. No telemetry. No scare tactics.</p>
+  <p class="status"><strong>Status: alpha.</strong> Ramparo works and is improving fast, but it's still being tested, so keep backups. <strong>Coming next:</strong> weekly checks with notifications, and backup checks. <strong>Later:</strong> optional AI explanations, using a local or cloud model you choose, and support for more routers. There's no public release yet. The source is currently private and is planned to go public under the AGPL.</p>
+</section>
+<figure><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/overview-dark.png">
+  <img src="images/overview-light.png" width="1280" height="820" alt="The Overview with example data: six checks that need attention, most important first, beside the walls for the router, browsers, PC, Defender and breaches. Six cracked amber stones mark the problems.">
+</picture><figcaption>Every check is a stone in a wall. A cracked stone needs you. All pictures show made-up example data.</figcaption></figure>
+
+<section id="apart">
+  <h2>What sets it apart</h2>
+  <div class="cards wide">
+    <div><h3>It makes Defender's strict rules usable at home</h3><p>Rules more likely to block a program you use start in test mode (Windows calls it audit mode). Ramparo counts what they would have blocked, names the programs with the most hits, and tells you when the test is over, so you can decide.</p></div>
+    <div><h3>It looks past the PC, and at your router from both sides</h3><p>Defender, Windows, your browsers, your router and known breaches, in one place. Ramparo reads a UniFi router's settings, and separately asks any router from your PC whether programs can open ports. It also finds local AI tools, such as Ollama, that other devices on your network can reach.</p></div>
+    <div><h3>It shows what's new</h3><p>New startup items and browser extensions stand out, and so do new devices on a UniFi router. Changed router settings are listed too. Mark what you know, and it stops standing out.</p></div>
+    <div><h3>Every fix comes with an undo</h3><p>You see <em>now → becomes</em> and the likely side effects before anything happens. Ramparo saves the old value, makes the change, then reads it back to confirm Windows kept it.</p></div>
+    <div><h3>It never guesses "OK"</h3><p>If part of a check couldn't be read, Ramparo says so, and why. Each check explains why it matters and links to <a href="https://github.com/Clearwall-Labs/ramparo-docs/blob/main/CHECKS.md">the page it's based on</a>.</p></div>
+    <div><h3>It's private, and asks for little</h3><p>No telemetry and no account. Internet checks run only when you start them or turn them on. The app has no admin rights: a small separate helper gets them for one job you approve, then closes.</p></div>
+  </div>
+</section>
+
+<section id="features">
+  <h2>What works today</h2>
+  <p>In the current test builds, on Windows 11. <a href="https://github.com/Clearwall-Labs/ramparo-docs/blob/main/FEATURES.md">See every feature</a> or <a href="https://github.com/Clearwall-Labs/ramparo-docs/blob/main/CHECKS.md">every check</a>.</p>
+  <div class="cards">
+    <div><h3>Defender</h3><p>Core and cloud protection, 18 attack surface reduction rules, protected folders, and threats that still need you.</p></div>
+    <div><h3>This PC</h3><p>Firewall, remote access, accounts, device security, local AI servers left open, updates, out-of-support software and new startup items.</p></div>
+    <div><h3>Browsers</h3><p>Missing ad blockers, risky or new extensions, and extensions removed from their store.</p></div>
+    <div><h3>Router</h3><p>Whether programs can open ports, on any router. A detailed, read-only audit for UniFi.</p></div>
+    <div><h3>Breaches</h3><p>Email addresses, sites and passwords found in known leaks, with a list of what you've dealt with.</p></div>
+  </div>
+  <figure><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/check-dark.png">
+  <img src="images/check-light.png" width="1280" height="820" alt="One check with example data: LLMNR is on, with what it is now, after the fix and after an undo, the steps Ramparo takes, and its buttons.">
+</picture><figcaption>You see a change before it happens, and what an undo brings back.</figcaption></figure>
+  <h2>What is planned</h2>
+  <p>Weekly checks with notifications, backup checks, a check for where a file came from, more fixes, optional AI explanations (local or cloud, your choice) and support for more routers. Checks for drive encryption (BitLocker), Secure Boot and app updates are still being tested. None of these are ready yet. <a href="https://github.com/Clearwall-Labs/ramparo-docs/blob/main/ROADMAP.md">See the full roadmap</a>.</p>
+</section>
+
+<section id="security">
+  <h2>Built to be trusted</h2>
+  <p><strong>The app has no admin rights.</strong> A small separate helper gets them for one job you approve, then closes. It only makes the kinds of change it has built in.</p>
+  <p><strong>Undo has limits, and Ramparo says so.</strong> If Windows refuses to take an old value back, for example because of a policy, Ramparo tells you.</p>
+  <p><strong>Honest about its limits.</strong> Ramparo isn't antivirus software and can't guarantee protection. <a href="https://github.com/Clearwall-Labs/ramparo-docs/blob/main/SECURITY-DESIGN.md">How Ramparo stays safe</a> says what it doesn't protect against, and <a href="https://github.com/Clearwall-Labs/ramparo-docs/blob/main/PRIVACY.md">Privacy</a> lists everything it sends and keeps.</p>
+  <p class="warn"><strong>Changing security settings can have side effects.</strong> A stricter setting can stop a program, game or device you rely on. You see every change first and each fix has an undo, but keep backups, and don't use Ramparo on a PC managed by an employer or school. It comes without any warranty.</p>
+  <figure><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/breaches-dark.png">
+  <img src="images/breaches-light.png" width="1280" height="820" alt="A breach check with example data: one breach with a box to check for each kind of leaked data, and an older one that's fully handled.">
+</picture><figcaption>Breaches show what leaked and what to do about each part.</figcaption></figure>
+</section>
+
+<section id="health">
+  <h2>Project health</h2>
+<!-- project-health:start (filled in by a script) -->
+<ul>
+  <li><strong>489 automated tests pass</strong> (195 for the check engine, fixes and reports, 275 for reading and changing Windows settings, 19 for the window). Last full run: Dec 26, 2026, build 0.1.0-dev.59.</li>
+  <li><strong>Security proof:</strong> tests ask the code that runs with admin rights for things it must not do: unknown changes, a different place for its undo list, and an undo list someone has edited. It has to refuse them.</li>
+  <li><strong>Security proof:</strong> tests hide part of what the checks for Windows updates, saved Wi-Fi networks and startup items need to read, and confirm the result isn't shown as OK.</li>
+  <li><strong>Checked on every change:</strong> the tests, except those that need a real home PC; strict code checks, where every warning counts as an error; code formatting; exact, locked versions of every library; a scan for secrets and private details.</li>
+</ul>
+<p class="small">59 commits since Nov 16, 2026. Last code update: Dec 26, 2026. Figures as of Dec 26, 2026.</p>
+<!-- project-health:end -->
+</section>
+
+<section id="faq">
+  <h2>Questions</h2>
+  <h3>Can I download it?</h3><p>Not yet. Ramparo is in alpha and there's no public release.</p>
+  <h3>Does it replace my antivirus?</h3><p>No. It helps you get more out of Microsoft Defender and the other protection you already have.</p>
+  <h3>Which routers does it work with?</h3><p>On any router, it checks whether programs can open ports. A full settings audit works with UniFi gateways only. More routers are planned.</p>
+  <h3>Is it open source?</h3><p>That's the plan. The source is currently private and is planned to go public under the AGPL.</p>
+  <h3>Is it made with AI?</h3><p>Mostly, yes. <a href="https://github.com/Clearwall-Labs/ramparo-docs/blob/main/AI-DISCLOSURE.md">What that means</a>.</p>
+  <h3>How do I report a security problem?</h3><p><a href="https://github.com/Clearwall-Labs/ramparo-docs/security/advisories/new">Privately, on GitHub</a>.</p>
+  <p><a href="https://github.com/Clearwall-Labs/ramparo-docs/blob/main/FAQ.md">More questions</a></p>
+</section>
+</main>
+<footer>
+  <a href="https://github.com/Clearwall-Labs/ramparo-docs/blob/main/PRIVACY.md">Privacy</a>
+  <a href="https://github.com/Clearwall-Labs">Clearwall Labs</a>
+  <span>Text and pictures: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, not including the <a href="https://github.com/Clearwall-Labs/ramparo-docs/blob/main/TRADEMARKS.md">name and logo</a>.</span>
+  <span>Ramparo isn't affiliated with or endorsed by Microsoft or Ubiquiti.</span>
+  <span>This page has no cookies, trackers or scripts.</span>
+</footer>
+</body>
+</html>

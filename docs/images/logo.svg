@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ramparo">
+  <title>Ramparo</title>
+  <rect width="64" height="64" rx="13.44" fill="#0E4249"/>
+  <g transform="translate(8.96 8.96) scale(.72)">
+    <path fill="#F4F7F6" d="M5 4H16V11H26.5V4H37.5V11H48V4H59V60H49V24H15V60H5Z"/>
+    <path fill="#F5A623" d="M18 28H24.5V49L21.25 58L18 49ZM26.2 28H31.2V36L28.7 45L26.2 36ZM32.8 28H37.8V36L35.3 45L32.8 36ZM39.5 28H46V49L42.75 58L39.5 49Z"/>
+  </g>
+</svg>
