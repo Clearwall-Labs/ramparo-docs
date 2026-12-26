@@ -4,6 +4,8 @@
 
 *Defense in depth for your PC, your network and your life online.*
 
+**[Website](https://clearwall-labs.github.io/ramparo-docs/)** · [Features](FEATURES.md) · [Every check](CHECKS.md) · [Roadmap](ROADMAP.md) · [FAQ](FAQ.md) · [Privacy](PRIVACY.md)
+
 Windows has strong protection built in, but much of it is switched off or buried in settings. And your PC is only one layer. Ramparo checks them all:
 
 - **Your PC:** Microsoft Defender, Windows security settings, out-of-support software and new startup items
