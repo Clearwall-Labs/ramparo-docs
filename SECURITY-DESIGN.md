@@ -15,7 +15,7 @@ Ramparo reads settings through Windows itself, browser files and your router. It
 ## A check, step by step
 
 1. Ramparo reads a setting, and notes **anything it couldn't read**.
-2. It compares the value with the recommended one. Each check names [the page it's based on](CHECKS.md).
+2. It compares the value with the recommended one. Each check names [its source](CHECKS.md).
 3. If the value looks fine but something was missing, the result is "Couldn't be checked", never "OK".
 
 A check that still needs confirming is switched off. Only the command line's `--dev` option runs it.

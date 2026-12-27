@@ -101,7 +101,7 @@ The rest are advice, information, or things only you can change.
 | Secure Boot certificates are the 2023 ones | The Secure Boot certificates from 2011 expired in 2026; without the 2023 ones this PC can't get new security fixes for the way Windows starts. | Recommended |  | [Link](https://support.microsoft.com/topic/registry-key-updates-for-secure-boot-windows-devices-with-it-managed-updates-a7be69c9-4634-42e1-9ca1-df06f43f360d) |
 | Smart App Control | Smart App Control blocks programs that are unsigned and unknown to Microsoft's cloud, which stops a lot of new malware. | Optional |  | [Link](https://learn.microsoft.com/windows/security/application-security/application-control/app-control-for-business/appcontrol) |
 | TPM 2.0 | The TPM chip protects BitLocker keys, Windows Hello and other secrets, and Windows 11 needs TPM 2.0. | Important |  | [Link](https://learn.microsoft.com/windows/win32/api/tbs/nf-tbs-tbsi_getdeviceinfo) |
-| Windows 11 | Ramparo's checks are built for Windows 11, and Windows 10's free security updates ended in October 2025. | Important |  | [Link](https://learn.microsoft.com/windows/release-health/windows11-release-information) |
+| Windows 11 | Ramparo's checks are built for Windows 11, and Windows 10's regular support ended in October 2025. | Important |  | [Link](https://learn.microsoft.com/windows/release-health/windows11-release-information) |
 | Windows version still gets security updates | Each Windows 11 version stops getting security fixes after two or three years, even though Windows 11 itself carries on. | Important |  | [Link](https://learn.microsoft.com/windows/release-health/windows11-release-information) |
 
 ### Firewall and network

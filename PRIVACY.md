@@ -42,7 +42,7 @@ Ramparo's requests to the online services and to the router you added say that t
 extension stores also give its version. The checks from this PC don't. The app updates check is made by Windows Package
 Manager, not by Ramparo itself. Like any website, each online service also sees your internet (IP) address. Links in the
 app (store pages, help pages, the National Public Data search) open in your web browser; Ramparo itself sends nothing for
-them.
+them. If .NET is missing, setup offers to open Microsoft's download page the same way.
 
 Some fixes turn on Defender features that send data to Microsoft, such as cloud protection and sample submission.
 Ramparo shows each change before you apply it.
@@ -64,7 +64,7 @@ files aren't encrypted, so programs you run can read them too:
 - `router.json`: your router's address and the certificate you confirmed. Not the login.
 - `breach-watch.json`: the email addresses and sites you watch, and the breaches you marked as handled.
 - `out-of-support.json`: refreshed support dates.
-- `undo.json` or `undo.older-….json`: only if you used a test version up to alpha 7, its old list of changes.
+- `undo.json` or `undo.older-….json`: only if you used an early test version, its old list of changes.
 - Copies ending in `.damaged`, if a file couldn't be read.
 
 In the Windows registry, `HKEY_LOCAL_MACHINE\SOFTWARE\Ramparo`: every change Ramparo made and the old value, so it can

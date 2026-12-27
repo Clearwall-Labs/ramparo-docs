@@ -6,7 +6,7 @@ Not yet. Ramparo is in alpha and there's no public release.
 
 ## Is it free?
 
-That's the plan: free, with no account and no ads.
+Yes, and it will stay free: no paid version, no ads and no account.
 
 ## Is it open source?
 
@@ -18,7 +18,9 @@ No. Ramparo isn't antivirus software. It helps you get more out of Microsoft Def
 
 ## Which Windows versions does it work on?
 
-Windows 11. macOS and Linux may come later.
+Windows 11, on a 64-bit Intel or AMD PC. It needs Microsoft's free .NET 10 Desktop Runtime. If that's missing, setup offers to open the download page.
+
+Windows on Arm, macOS and Linux are on the [roadmap](ROADMAP.md).
 
 ## Can it break something?
 

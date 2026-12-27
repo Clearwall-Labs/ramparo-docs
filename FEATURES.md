@@ -8,7 +8,7 @@ release yet. For the full list, see [every check](CHECKS.md). Pictures show made
 1. **Check.** Ramparo checks your PC each time it opens. It only reads.
 2. **Understand.** The Overview lists what needs you, most important first. Beside it, every check is a stone in a wall
    and a problem is a cracked stone. Select one to see what was found, why it matters, how important it is, and a link to
-   the page it's based on.
+   its source.
 3. **Decide.** Fix it, accept it with a reason, or set a reminder.
 4. **Undo.** "Changes" lets you put a setting Ramparo changed back to its old value.
 
@@ -34,7 +34,7 @@ release yet. For the full list, see [every check](CHECKS.md). Pictures show made
 
 - **Several fixes, one admin prompt.** Choose "Review fixes", leave out what you don't want, and review every change as
   *now → becomes*, with side effects and whether a restart is needed. Canceling changes nothing.
-- **Checked afterwards.** Ramparo reads each setting back. If Tamper Protection or a policy kept the old value, it says
+- **Checked afterward.** Ramparo reads each setting back. If Tamper Protection or a policy kept the old value, it says
   "Not done" instead of claiming success.
 - **An undo for every fix.** It tells you if the setting has changed since Ramparo set it, and lets you decide. If
   Windows refuses to take the old value back, for example because of Tamper Protection or a policy, Ramparo says so.
@@ -133,7 +133,7 @@ the router's automatic backups and SSH. Each item has steps, and comes back once
 - **Decisions:** accept with a reason, set a reminder, or change how important a check is to you.
 - **To-dos:** your own list, for anything Ramparo can't check.
 - **History:** the last 52 checks, with what changed in each.
-- **Reports:** HTML or Markdown, with personal details removed unless you choose to include them. Read a report before
+- **Reports:** HTML or Markdown, with most personal details removed unless you choose to include them. Read a report before
   you share it, because [some details stay](PRIVACY.md#reports-and-exports).
 
 ## Logins and keys
@@ -153,10 +153,10 @@ Manager, and Ramparo shows only the last 4 characters. You can remove them there
 
 ```
 ramparo check                          # results on your screen
-ramparo check --json                   # for scripts, with personal details removed
+ramparo check --json                   # for scripts, with most personal details removed
 ramparo check --online                 # include the online checks
 ramparo report --out report.html       # or report.md
 ```
 
-`check` returns 1 if any check finds a problem, including ones you accepted, and otherwise 0. It also returns 0 if some
-checks couldn't be read, so look at the results too.
+`check` returns 1 if any check finds a problem, including ones you accepted. If none does but some checks couldn't be
+read, it returns 3. It returns 0 only when neither is the case.

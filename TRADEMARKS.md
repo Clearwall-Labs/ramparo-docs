@@ -11,7 +11,8 @@ Ramparo's code is planned to go public under the AGPL, which will let anyone use
 ## Please don't
 - Publish a modified version, fork or rebuild under the Ramparo name or with its logo. Give it its own name and
   icon, and say it's based on Ramparo.
-- Use the name or logo in a way that suggests the Ramparo project made, endorses or supports your product or service.
+- Bundle anything called Ramparo with ads, offers or other software.
+- Use the name or logo in a way that suggests Ramparo or Clearwall Labs made, endorses or supports your product or service.
 - Use a confusingly similar name or logo for security or system software.
 - Use the name or logo in a domain name, app store listing or package name for something that isn't the official
   Ramparo.

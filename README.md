@@ -31,7 +31,7 @@ No account. No telemetry. No scare tactics.
 - **It looks past the PC, and at your router from both sides.** Defender, Windows, your browsers, your router and known breaches, in one place. Ramparo reads a UniFi router's settings, and separately asks any router from your PC whether programs can open ports. It also finds local AI tools, such as Ollama, that other devices on your network can reach.
 - **It shows what's new.** New startup items and browser extensions stand out, and so do new devices on a UniFi router. Changed router settings are listed too. Mark what you know, and it stops standing out.
 - **Every fix comes with an undo.** You see *now → becomes* and the likely side effects before anything happens. Ramparo saves the old value, makes the change, then reads it back to confirm Windows kept it.
-- **It never guesses "OK".** If part of a check couldn't be read, Ramparo says so, and why. Each check explains why it matters and links to [the page it's based on](CHECKS.md).
+- **It never guesses "OK".** If part of a check couldn't be read, Ramparo says so, and why. Each check explains why it matters and links to [its source](CHECKS.md). For most UniFi checks, that's only Ubiquiti's help center.
 - **It's private, and asks for little.** No telemetry and no account. Internet checks run only when you start them or turn them on. The app has no admin rights: a small separate helper gets them for one job you approve, then closes.
 
 ## What works today
@@ -53,12 +53,12 @@ Weekly checks with notifications, backup checks, a check for where a file came f
 ## Project health
 
 <!-- project-health:start (filled in by a script) -->
-- **505 automated tests pass** (203 for the check engine, fixes and reports, 283 for reading and changing Windows settings, 19 for the window). Last full run: Dec 26, 2026, build 0.1.0-dev.61.
+- **528 automated tests pass** (218 for the check engine, fixes and reports, 291 for reading and changing Windows settings, 19 for the window). Last full run: Dec 26, 2026, build 0.1.0-dev.67.
 - **Security proof:** tests ask the code that runs with admin rights for things it must not do: unknown changes, a different place for its undo list, and an undo list someone has edited. It has to refuse them.
 - **Security proof:** tests hide part of what the checks for Windows updates, saved Wi-Fi networks and startup items need to read, and confirm the result isn't shown as OK.
 - **Checked on every change:** the tests, except those that need a real home PC; strict code checks, where every warning counts as an error; code formatting; exact, locked versions of every library; a scan for secrets and private details.
 
-<sub>61 commits since Nov 16, 2026. Last code update: Dec 26, 2026. Figures as of Dec 26, 2026.</sub>
+<sub>67 commits since Nov 16, 2026. Last code update: Dec 26, 2026. Figures as of Dec 26, 2026.</sub>
 <!-- project-health:end -->
 
 ## Privacy and security
