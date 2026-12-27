@@ -53,12 +53,12 @@ Weekly checks with notifications, backup checks, a check for where a file came f
 ## Project health
 
 <!-- project-health:start (filled in by a script) -->
-- **489 automated tests pass** (195 for the check engine, fixes and reports, 275 for reading and changing Windows settings, 19 for the window). Last full run: Dec 26, 2026, build 0.1.0-dev.59.
+- **498 automated tests pass** (199 for the check engine, fixes and reports, 280 for reading and changing Windows settings, 19 for the window). Last full run: Dec 26, 2026, build 0.1.0-dev.60.
 - **Security proof:** tests ask the code that runs with admin rights for things it must not do: unknown changes, a different place for its undo list, and an undo list someone has edited. It has to refuse them.
 - **Security proof:** tests hide part of what the checks for Windows updates, saved Wi-Fi networks and startup items need to read, and confirm the result isn't shown as OK.
 - **Checked on every change:** the tests, except those that need a real home PC; strict code checks, where every warning counts as an error; code formatting; exact, locked versions of every library; a scan for secrets and private details.
 
-<sub>59 commits since Nov 16, 2026. Last code update: Dec 26, 2026. Figures as of Dec 26, 2026.</sub>
+<sub>60 commits since Nov 16, 2026. Last code update: Dec 26, 2026. Figures as of Dec 26, 2026.</sub>
 <!-- project-health:end -->
 
 ## Privacy and security

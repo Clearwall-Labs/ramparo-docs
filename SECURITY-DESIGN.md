@@ -36,6 +36,7 @@ A check that still needs confirming is switched off. Only the command line's `--
 | A change breaks something | Preview, saved old value, undo, and test mode first for rules more likely to block a program you use. If Windows refuses an undo, Ramparo says so |
 | A change can't be reversed | Ramparo doesn't offer it |
 | A wrong "all clear" | A partial read is never shown as OK |
+| A file or answer made to fill the memory | What Ramparo reads from browsers, your network and web services has a size limit. Over it, the check says it couldn't be read |
 | Leaked logins and keys | Kept in Windows Credential Manager. Not written to files, logs, reports or command lines |
 | A fake router | You confirm the router's certificate first. The login isn't sent to a device with a different one |
 | Personal details in a shared report | Removed by default, with the exceptions listed under [Privacy](PRIVACY.md#reports-and-exports) |
