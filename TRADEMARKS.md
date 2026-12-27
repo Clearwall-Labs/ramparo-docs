@@ -8,7 +8,7 @@ Ramparo's code is planned to go public under the AGPL, which will let anyone use
 - Once the source is public, say that your project is "based on Ramparo" or "a fork of Ramparo".
 - Use the name and logo in screenshots of the unmodified app.
 
-## Please don't
+## You may not
 - Publish a modified version, fork or rebuild under the Ramparo name or with its logo. Give it its own name and
   icon, and say it's based on Ramparo.
 - Bundle anything called Ramparo with ads, offers or other software.

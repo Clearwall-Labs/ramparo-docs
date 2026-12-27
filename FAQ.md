@@ -32,11 +32,11 @@ It doesn't touch game folders, drivers or anti-cheat software. Some Windows sett
 
 ## Which routers does it work with?
 
-On any router, Ramparo checks whether programs can open ports, and lists the ports opened through UPnP. It can't see ports you forwarded by hand. A full settings audit, which does see them, works with UniFi gateways only, and it only reads. More routers are on the [roadmap](ROADMAP.md).
+On any router, Ramparo checks whether programs can open ports, and lists the ports opened through UPnP. It can't see ports you forwarded by hand. A full settings audit, which does see them, works only with gateways that run UniFi OS, such as a Dream Machine or Cloud Gateway. It only reads, and covers the gateway's default site. More routers are on the [roadmap](ROADMAP.md).
 
 ## What does it send to the internet?
 
-Nothing until you start an online check or turn one on, add a router that isn't on your local network, or open a link. If you add an email address to watch for breaches, every online check sends that address to XposedOrNot (and to Have I Been Pwned, if you saved your own key), and Ramparo tells you so when you add it. A password you check never leaves your PC. Some fixes turn on Defender features that send data to Microsoft. You see every change first. [Privacy](PRIVACY.md) has the full list.
+Nothing until you start an online check or turn one on, add a router that isn't on your local network, or open a link. If you add an email address to watch for breaches, every online check sends that address to XposedOrNot (and to Have I Been Pwned, if you saved your own key), and Ramparo tells you so when you add it. A password you check isn't sent: only the first 5 characters of its hash are. Some fixes turn on Defender features that send data to Microsoft. You see every change first. [Privacy](PRIVACY.md) has the full list.
 
 ## Can I use it on a work or school PC?
 

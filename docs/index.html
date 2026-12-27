@@ -41,7 +41,7 @@
     <li><strong>Your network:</strong> apps that open doors on your router by themselves, and a detailed, read-only audit of UniFi routers</li>
     <li><strong>Your life online:</strong> risky browser extensions, and emails or passwords exposed in known breaches</li>
   </ul>
-  <p>It tells you in plain language what matters most, and can fix many PC settings with a few clicks. You see every change first, and each one comes with an undo. Strict rules can run in test mode, so you know what they'd block before they block it. And if Ramparo can't check something, it says so. It never says OK for something it couldn't read.</p>
+  <p>It tells you in plain language what matters most, and can fix many PC settings with a few clicks. You see every change first, and each one comes with an undo. Strict rules can run in test mode, so you know what they'd block before they block it. And if Ramparo couldn't read part of a check, it says so instead of showing OK.</p>
   <p>No account. No telemetry. No scare tactics.</p>
   <p class="status"><strong>Status: alpha.</strong> Ramparo works and is improving fast, but it's still being tested, so keep backups. <strong>Coming next:</strong> weekly checks with notifications, and backup checks. <strong>Later:</strong> optional AI explanations, using a local or cloud model you choose, and support for more routers. There's no public release yet. The source is currently private and is planned to go public under the AGPL.</p>
 </section>
@@ -53,11 +53,11 @@
 <section id="apart">
   <h2>What sets it apart</h2>
   <div class="cards wide">
-    <div><h3>It makes Defender's strict rules usable at home</h3><p>Rules more likely to block a program you use start in test mode (Windows calls it audit mode). Ramparo counts what they would have blocked, names the programs with the most hits, and tells you when the test is over, so you can decide.</p></div>
-    <div><h3>It looks past the PC, and at your router from both sides</h3><p>Defender, Windows, your browsers, your router and known breaches, in one place. Ramparo reads a UniFi router's settings, and separately asks any router from your PC whether programs can open ports. It also finds local AI tools, such as Ollama, that other devices on your network can reach.</p></div>
-    <div><h3>It shows what's new</h3><p>New startup items and browser extensions stand out, and so do new devices on a UniFi router. Changed router settings are listed too. Mark what you know, and it stops standing out.</p></div>
+    <div><h3>It makes Defender's strict rules usable at home</h3><p>Rules more likely to block a program you use start in test mode (Windows calls it audit mode). Ramparo counts what they would have blocked, names the programs with the most hits, and tells you when the test is over the next time you open it, so you can decide.</p></div>
+    <div><h3>It looks past the PC, and at your router from both sides</h3><p>Defender, Windows, your browsers, your router and known breaches, in one place. Ramparo reads a UniFi router's settings, and separately asks any router from your PC whether programs can open ports. It also finds well-known local AI tools, such as Ollama, that other devices on your network can reach.</p></div>
+    <div><h3>It shows what's new</h3><p>New startup items and browser extensions stand out, and so do new devices on a UniFi router. Changed router settings are listed too. Mark what you know, and it stops standing out. The first check lists what's already there as known, so look through it once yourself.</p></div>
     <div><h3>Every fix comes with an undo</h3><p>You see <em>now → becomes</em> and the likely side effects before anything happens. Ramparo saves the old value, makes the change, then reads it back to confirm Windows kept it.</p></div>
-    <div><h3>It never guesses "OK"</h3><p>If part of a check couldn't be read, Ramparo says so, and why. Each check explains why it matters and links to <a href="https://github.com/Clearwall-Labs/ramparo-docs/blob/main/CHECKS.md">its source</a>. For most UniFi checks, that's only Ubiquiti's help center.</p></div>
+    <div><h3>It never guesses "OK"</h3><p>If part of a check couldn't be read, Ramparo says so, and why. Each check explains why it matters and links to <a href="https://github.com/Clearwall-Labs/ramparo-docs/blob/main/CHECKS.md">its source</a>. For most UniFi checks, that's only the front page of Ubiquiti's help center.</p></div>
     <div><h3>It's private, and asks for little</h3><p>No telemetry and no account. Internet checks run only when you start them or turn them on. The app has no admin rights: a small separate helper gets them for one job you approve, then closes.</p></div>
   </div>
 </section>
@@ -65,12 +65,13 @@
 <section id="features">
   <h2>What works today</h2>
   <p>In the current test builds, on Windows 11. <a href="https://github.com/Clearwall-Labs/ramparo-docs/blob/main/FEATURES.md">See every feature</a> or <a href="https://github.com/Clearwall-Labs/ramparo-docs/blob/main/CHECKS.md">every check</a>.</p>
-  <div class="cards">
+  <div class="cards wide">
     <div><h3>Defender</h3><p>Core and cloud protection, 18 attack surface reduction rules, protected folders, and threats that still need you.</p></div>
     <div><h3>This PC</h3><p>Firewall, remote access, accounts, device security, local AI servers left open, updates, out-of-support software and new startup items.</p></div>
     <div><h3>Browsers</h3><p>Missing ad blockers, risky or new extensions, and extensions removed from their store.</p></div>
     <div><h3>Router</h3><p>Whether programs can open ports, on any router. A detailed, read-only audit for UniFi.</p></div>
     <div><h3>Breaches</h3><p>Email addresses, sites and passwords found in known leaks, with a list of what you've dealt with.</p></div>
+    <div><h3>Keeping track</h3><p>Reports you can save, the last 52 checks, your own decisions, reminders and to-dos, and a command line version.</p></div>
   </div>
   <figure><picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/check-dark.png">
@@ -96,12 +97,12 @@
   <h2>Project health</h2>
 <!-- project-health:start (filled in by a script) -->
 <ul>
-  <li><strong>528 automated tests pass</strong> (218 for the check engine, fixes and reports, 291 for reading and changing Windows settings, 19 for the window). Last full run: Dec 26, 2026, build 0.1.0-dev.67.</li>
-  <li><strong>Security proof:</strong> tests ask the code that runs with admin rights for things it must not do: unknown changes, a different place for its undo list, and an undo list someone has edited. It has to refuse them.</li>
-  <li><strong>Security proof:</strong> tests hide part of what the checks for Windows updates, saved Wi-Fi networks and startup items need to read, and confirm the result isn't shown as OK.</li>
-  <li><strong>Checked on every change:</strong> the tests, except those that need a real home PC; strict code checks, where every warning counts as an error; code formatting; exact, locked versions of every library; a scan for secrets and private details.</li>
+  <li><strong>543 automated tests pass</strong> (227 for the check engine, fixes and reports, 296 for reading and changing Windows settings, 20 for the window). Last full run: Dec 27, 2026, build 0.1.0-dev.73.</li>
+  <li><strong>Security tests</strong> ask the code that runs with admin rights for things it must not do: unknown changes, a different place for its undo list, and an undo list someone has edited. It has to refuse them.</li>
+  <li><strong>Security tests</strong> hide part of what the checks for Windows updates, saved Wi-Fi networks and startup items need to read, and confirm the result isn't shown as OK.</li>
+  <li><strong>Checked on every push to the main version:</strong> the tests, except those that need a real home PC; strict code checks, where every warning counts as an error; code formatting; exact, locked versions of every library; a scan for secrets and private details.</li>
 </ul>
-<p class="small">67 commits since Nov 16, 2026. Last code update: Dec 26, 2026. Figures as of Dec 26, 2026.</p>
+<p class="small">73 commits since Nov 16, 2026. Last code update: Dec 27, 2026. Figures as of Dec 27, 2026.</p>
 <!-- project-health:end -->
 </section>
 
@@ -111,7 +112,7 @@
   <h3>Is it free?</h3><p>Yes, and it will stay free: no paid version, no ads and no account.</p>
   <h3>What do I need to run it?</h3><p>Windows 11 on a 64-bit Intel or AMD PC, and Microsoft's free .NET 10 Desktop Runtime.</p>
   <h3>Does it replace my antivirus?</h3><p>No. It helps you get more out of Microsoft Defender and the other protection you already have.</p>
-  <h3>Which routers does it work with?</h3><p>On any router, it checks whether programs can open ports. A full settings audit works with UniFi gateways only. More routers are planned.</p>
+  <h3>Which routers does it work with?</h3><p>On any router, it checks whether programs can open ports. A full settings audit works only with UniFi gateways that run UniFi OS, such as a Dream Machine or Cloud Gateway. More routers are planned.</p>
   <h3>Is it open source?</h3><p>That's the plan. The source is currently private and is planned to go public under the AGPL.</p>
   <h3>Is it made with AI?</h3><p>Mostly, yes. <a href="https://github.com/Clearwall-Labs/ramparo-docs/blob/main/AI-DISCLOSURE.md">What that means</a>.</p>
   <h3>How do I report a security problem?</h3><p><a href="https://github.com/Clearwall-Labs/ramparo-docs/security/advisories/new">Privately, on GitHub</a>.</p>

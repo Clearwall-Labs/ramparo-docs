@@ -1,6 +1,6 @@
 # How AI is used to build Ramparo
 
-Ramparo is a security tool, so you should know how it's made. **Most of its code, tests and documentation is written by AI** (Claude Code, made by Anthropic), directed by the owner of Clearwall Labs.
+Ramparo is a security tool, so you should know how it's made. **Most of its code, tests and documentation are written by AI** (Claude Code, made by Anthropic), directed by the owner of Clearwall Labs.
 
 - The owner decides what Ramparo checks and changes, what it sends where, and its safety rules.
 - We don't claim that a person has reviewed every line of code. We'd rather say so than let you assume it.

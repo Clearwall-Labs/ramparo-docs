@@ -21,7 +21,7 @@ release yet. For the full list, see [every check](CHECKS.md). Pictures show made
 
 | State | Meaning |
 |---|---|
-| OK | Everything this check covers was read, and it's fine. For a checklist item, you checked it off yourself |
+| OK | Everything this check covers was read, and it's fine. The three audit-first rules and Controlled Folder Access also count as OK in test mode. For a checklist item, you checked it off yourself |
 | Needs you | Something could be safer |
 | Couldn't be checked | Part of it couldn't be read, with the reason. It isn't counted as OK |
 | For your information | Useful to know, nothing to fix |
@@ -49,13 +49,21 @@ release yet. For the full list, see [every check](CHECKS.md). Pictures show made
   instructions for them are written mostly for managed PCs. Ramparo splits them in two: 15 to turn on now, and 3 to
   audit first (test mode: Windows notes what a rule would have blocked, but blocks nothing).
 - **Audit periods.** Choose 1 week, 2 weeks or your own length. Ramparo counts how often a rule would have blocked
-  something and names the programs with the most hits. When the time is up, it tells you whether anything was caught,
-  so you know what switching to block would stop. You can test any of the other rules first, too, and once a rule
+  something and names the programs with the most hits. When the time is up for an audit-first rule or Controlled Folder
+  Access, the Overview says so the next time you open Ramparo. The rule's page shows what was caught, so you know what
+  switching to block would stop. Not ready to decide? "Keep testing" adds one more period. You can test any of the other
+  rules first, too. Those stay under "Needs you" until they block, and their page says when the test is over. Once a rule
   blocks, you see what it stopped in the last 30 days.
 - **Controlled Folder Access without the surprises.** It starts in audit mode, shows which programs would have been
   blocked, and lets you allow the ones you trust. Known script runners can't be allowed, and Ramparo warns you when a
   program sits in a folder where another program could replace it. If your code projects cause many of the hits, it
   explains how a Dev Drive avoids them.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/test-finished-dark.png">
+  <img src="docs/images/test-finished-light.png" alt="Controlled Folder Access with example data: its test is finished, with 12 hits from two programs, a box to switch it to block, a Keep testing button, and a box to allow each program.">
+</picture>
+
 - **Exceptions that stay small.** Exclude a file or folder from one rule instead of from Defender as a whole.
 - **Threats that need you:** anything Defender didn't clearly finish dealing with, however old. A separate check
   counts the threats from the last 90 days and lists up to 10 of them.
@@ -65,8 +73,8 @@ release yet. For the full list, see [every check](CHECKS.md). Pictures show made
 ## This PC
 
 - **Firewall and exposure.** See whether the firewall is on for every network type, and which programs other devices can
-  reach, going by your firewall rules (TCP connections only).
-- **Local AI servers.** Finds AI tools such as Ollama, LM Studio and ComfyUI that other devices on your network can
+  reach, going by your firewall rules (TCP connections only; rules for Microsoft Store apps aren't compared).
+- **Local AI servers.** Finds well-known AI tools such as Ollama, LM Studio and ComfyUI that other devices on your network can
   reach. They usually have no password.
 - **Remote access and old protocols:** Remote Desktop, Remote Assistance, SMBv1, LLMNR and NetBIOS.
 - **Accounts:** User Account Control, the built-in Administrator and Guest accounts, and Administrator protection.
@@ -76,17 +84,19 @@ release yet. For the full list, see [every check](CHECKS.md). Pictures show made
   Windows version is still supported, and well-known software that no longer gets fixes, such as old versions of Python,
   .NET, Java and Office.
 - **Startup.** Programs, scheduled tasks, services and drivers that start with Windows, with Windows' own left out by
-  checking their signature. New ones stand out until you mark them as known, and removed ones are listed too.
+  checking their signature. New ones stand out until you mark them as known, and removed ones are listed too. The first
+  check lists what's already there as known, so look through it once yourself.
 - **Saved Wi-Fi and passwords:** how many Wi-Fi networks are saved, whether Windows joins an open one by itself, and
   which browsers have a password store. Ramparo never reads the passwords.
 
 ## Browsers
 
-Works with every profile of Chrome, Edge, Brave, Vivaldi, Opera, Firefox, LibreWolf, Floorp, Zen and Waterfox, by reading
-the browser's own files.
+Works with every profile of a standard install of Chrome, Edge, Brave, Vivaldi, Opera, Firefox, LibreWolf, Floorp, Zen and
+Waterfox, by reading the browser's own files. Beta, portable and Microsoft Store versions may not be found.
 
 - Which browser profiles have no ad blocker. Brave's built-in Shields count.
-- Extensions that can read and change every site. Mark the ones you trust, and Ramparo stops warning about them.
+- Extensions that can read and change every site, or control the browser. Mark the ones you trust, and Ramparo stops
+  warning about them. A few well-known ad and tracker blockers and password managers are trusted from the start.
 - Extensions added since last time, until you mark them as known.
 - Secure DNS that sends lookups around the filter on your router or in this PC's DNS settings.
 - Extensions that were removed from their store, with an online check.
@@ -97,12 +107,18 @@ the browser's own files.
 ports already opened through UPnP. On a network Windows marks as Public, it waits for you to ask, unless it's the router
 you added. It can't see ports you forwarded by hand, except on a UniFi gateway you've added.
 
-**With a UniFi gateway,** add a View Only login to also see:
+**With a UniFi gateway** that runs UniFi OS, such as a Dream Machine or Cloud Gateway, add a View Only login to also see:
 - Updates for the console and its devices.
 - Intrusion prevention, Tor and country blocking, content filtering and DNS filtering.
 - Port forwards, UPnP, which DNS each network and internet connection uses, and whether the gateway encrypts its DNS.
-- Wi-Fi security: weak encryption, WPA3, protected management frames, WPS and guest isolation.
+- Wi-Fi security: weak encryption, WPA3, protected management frames, WPS and guest isolation. Guest Wi-Fi that is open or
+  has weak settings has its own check, so you can accept it without hiding a problem on your other networks.
 - New devices on your network, and router or firewall settings that changed since you last looked.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/guest-wifi-dark.png">
+  <img src="docs/images/guest-wifi-light.png" alt="The guest Wi-Fi check with example data: an open guest network, what that means, and buttons to accept it as is or set a reminder.">
+</picture>
 
 Ramparo only reads from the router. You confirm the router's certificate the first time, and your login is never sent to
 a device with a different one. The settings come through UniFi's unofficial local interface, which Ubiquiti doesn't
@@ -159,4 +175,5 @@ ramparo report --out report.html       # or report.md
 ```
 
 `check` returns 1 if any check finds a problem, including ones you accepted. If none does but some checks couldn't be
-read, it returns 3. It returns 0 only when neither is the case.
+read, it returns 3. It returns 0 only when neither is the case. Checks that weren't run, such as online ones, don't
+change the number.

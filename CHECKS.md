@@ -1,6 +1,6 @@
 # Every check
 
-Ramparo runs **100 checks**. **38** of them come with a fix that is previewed first and has an undo.
+Ramparo runs **101 checks**. **38** of them come with a fix that is previewed first and has an undo.
 The rest are advice, information, or things only you can change.
 
 - **Importance** is Ramparo's default. You can change it per check in the app.
@@ -12,7 +12,7 @@ The rest are advice, information, or things only you can change.
 | [Defender](#defender) | 32 | 26 |
 | [This PC](#this-pc) | 33 | 12 |
 | [Browsers](#browsers) | 6 | 0 |
-| [Router](#router) | 26 | 0 |
+| [Router](#router) | 27 | 0 |
 | [Breaches](#breaches) | 3 | 0 |
 
 ## Defender
@@ -222,6 +222,7 @@ The rest are advice, information, or things only you can change.
 | Guest Wi-Fi isolated | Guests' devices shouldn't be able to see or reach each other, or your own devices. | Recommended |  | [Link](https://help.ui.com/hc/en-us) |
 | Networks and DNS servers | Shows your networks (VLANs) and which DNS servers they hand out, where the gateway itself sends DNS, and whether it uses encrypted DNS, so you can spot one that skips your filtering. | Optional |  | [Link](https://help.ui.com/hc/en-us) |
 | No weak Wi-Fi security | Open, WEP or WPA1 Wi-Fi lets nearby people join or read your traffic. | Important |  | [Link](https://help.ui.com/hc/en-us) |
+| No weak guest Wi-Fi | On open or weakly protected guest Wi-Fi, people nearby can join, read unencrypted traffic or knock devices off. If you want it that way, you can accept it. Your other networks are checked separately. | Recommended |  | [Link](https://help.ui.com/hc/en-us) |
 | Protected management frames | Without protected management frames, anyone nearby can knock devices off your Wi-Fi. | Recommended |  | [Link](https://help.ui.com/hc/en-us) |
 | WPA3 offered | WPA3 protects Wi-Fi passwords against offline guessing; transition mode keeps older devices working. | Optional |  | [Link](https://help.ui.com/hc/en-us) |
 | WPS off | WPS has known weaknesses that let attackers join a Wi-Fi network without the password. | Recommended |  | [Link](https://help.ui.com/hc/en-us) |

@@ -35,7 +35,7 @@ A check that still needs confirming is switched off. Only the command line's `--
 | Another program tries to make the helper do something else | Only the built-in kinds of change, with checked values. Only administrators can change the undo list |
 | A change breaks something | Preview, saved old value, undo, and test mode first for rules more likely to block a program you use. If Windows refuses an undo, Ramparo says so |
 | A change can't be reversed | Ramparo doesn't offer it |
-| A wrong "all clear" | A partial read is never shown as OK |
+| A wrong "all clear" | If part of a check couldn't be read, it's never shown as OK. It says "Couldn't be checked", or "Needs you" if a problem was found anyway. A result names the main things it doesn't compare |
 | A file or answer made to fill the memory | What Ramparo reads from browsers, your network and web services has a size limit. Anything over it counts as not read |
 | Leaked logins and keys | Kept in Windows Credential Manager. Not written to files, logs, reports or command lines |
 | A fake router | You confirm the router's certificate first. The login isn't sent to a device with a different one |
@@ -48,6 +48,7 @@ Drivers, games and anti-cheat software are off limits.
 - **Ramparo isn't antivirus software.** It helps you set up and watch the protection Windows and your router already have.
 - **Builds are unsigned for now.** Windows shows "Unknown publisher". Signing is planned before the first public release.
 - **A portable copy is less protected.** Its helper sits in a folder that other programs running as you can change. The installed version, in Program Files, is safer for making changes.
+- **Windows' prompt names Ramparo's helper, not the change.** Only approve a prompt you started yourself.
 - **Malware already running on your PC** may be able to interfere with Ramparo.
 - **Policies can win.** Settings managed by group policy may be put back. The next check shows it.
 
