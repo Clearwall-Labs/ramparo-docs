@@ -54,6 +54,9 @@ release yet. For the full list, see [every check](CHECKS.md). Pictures show made
   switching to block would stop. Not ready to decide? "Keep testing" adds one more period. You can test any of the other
   rules first, too. Those stay under "Needs you" until they block, and their page says when the test is over. Once a rule
   blocks, you see what it stopped in the last 30 days.
+- **A log that lasts the whole test.** Test results are kept in Defender's event log, and Windows overwrites the oldest
+  ones when it's full. Ramparo tells you if yours is too small for your test, and suggests a size based on how fast it
+  fills.
 - **Controlled Folder Access without the surprises.** It starts in audit mode, shows which programs would have been
   blocked, and lets you allow the ones you trust. Known script runners can't be allowed, and Ramparo warns you when a
   program sits in a folder where another program could replace it. If your code projects cause many of the hits, it
@@ -104,7 +107,7 @@ Waterfox, by reading the browser's own files. Beta, portable and Microsoft Store
 ## Router
 
 **With any router,** Ramparo asks from your PC whether programs can open ports through UPnP, NAT-PMP or PCP, and lists the
-ports already opened through UPnP. On a network Windows marks as Public, it waits for you to ask, unless it's the router
+ports already opened through UPnP. On a network Windows marks as Public, it waits for you to ask, unless it's a router
 you added. It can't see ports you forwarded by hand, except on a UniFi gateway you've added.
 
 **With a UniFi gateway** that runs UniFi OS, such as a Dream Machine or Cloud Gateway, add a View Only login to also see:
@@ -123,6 +126,15 @@ you added. It can't see ports you forwarded by hand, except on a UniFi gateway y
 Ramparo only reads from the router. You confirm the router's certificate the first time, and your login is never sent to
 a device with a different one. The settings come through UniFi's unofficial local interface, which Ubiquiti doesn't
 document. A UniFi update can break these checks, and the app says so beside them.
+
+**More than one router?** Add each one with its own name, address and login. Each check of a router's settings says which one it's about, and
+Ramparo keeps known devices, seen settings and accepted risks apart. If one can't be reached right now, such as at another
+house, its checks say so and the others still run. For now, that's UniFi only.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/two-routers-dark.png">
+  <img src="docs/images/two-routers-light.png" alt="Router checks with example data for two routers, Home and Office: a port forward on the Office router needs attention, and the list shows each settings check once per router.">
+</picture>
 
 **Your checklist** covers what Ramparo can't reliably read, such as two-factor sign-in on your UI account, remote access,
 the router's automatic backups and SSH. Each item has steps, and comes back once a year.
@@ -154,8 +166,9 @@ the router's automatic backups and SSH. Each item has steps, and comes back once
 
 ## Logins and keys
 
-The Passwords page lists every login and key Ramparo uses, such as your router's. They're kept in Windows Credential
-Manager, and Ramparo shows only the last 4 characters. You can remove them there, and change the router login.
+The Passwords page lists every login and key Ramparo uses, such as your routers'. They're kept in Windows Credential
+Manager, and Ramparo shows only the last 4 characters. You can remove them there, change a router login, and
+add or rename routers.
 
 ## Look and setup
 

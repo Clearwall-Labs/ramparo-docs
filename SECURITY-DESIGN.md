@@ -38,7 +38,7 @@ A check that still needs confirming is switched off. Only the command line's `--
 | A wrong "all clear" | If part of a check couldn't be read, it's never shown as OK. It says "Couldn't be checked", or "Needs you" if a problem was found anyway. A result names the main things it doesn't compare |
 | A file or answer made to fill the memory | What Ramparo reads from browsers, your network and web services has a size limit. Anything over it counts as not read |
 | Leaked logins and keys | Kept in Windows Credential Manager. Not written to files, logs, reports or command lines |
-| A fake router | You confirm the router's certificate first. The login isn't sent to a device with a different one |
+| A fake router | You confirm each router's certificate first. Its login isn't sent to a device with a different one |
 | Personal details in a shared report | Removed by default, with the exceptions listed under [Privacy](PRIVACY.md#reports-and-exports) |
 
 Drivers, games and anti-cheat software are off limits.

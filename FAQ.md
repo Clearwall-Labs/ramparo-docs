@@ -32,7 +32,7 @@ It doesn't touch game folders, drivers or anti-cheat software. Some Windows sett
 
 ## Which routers does it work with?
 
-On any router, Ramparo checks whether programs can open ports, and lists the ports opened through UPnP. It can't see ports you forwarded by hand. A full settings audit, which does see them, works only with gateways that run UniFi OS, such as a Dream Machine or Cloud Gateway. It only reads, and covers the gateway's default site. More routers are on the [roadmap](ROADMAP.md).
+On any router, Ramparo checks whether programs can open ports, and lists the ports opened through UPnP. It can't see ports you forwarded by hand. A full settings audit, which does see them, works only with gateways that run UniFi OS, such as a Dream Machine or Cloud Gateway. It only reads, and covers the gateway's default site. You can add more than one gateway, each with its own login. Other brands are on the [roadmap](ROADMAP.md).
 
 ## What does it send to the internet?
 

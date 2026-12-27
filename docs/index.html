@@ -43,7 +43,7 @@
   </ul>
   <p>It tells you in plain language what matters most, and can fix many PC settings with a few clicks. You see every change first, and each one comes with an undo. Strict rules can run in test mode, so you know what they'd block before they block it. And if Ramparo couldn't read part of a check, it says so instead of showing OK.</p>
   <p>No account. No telemetry. No scare tactics.</p>
-  <p class="status"><strong>Status: alpha.</strong> Ramparo works and is improving fast, but it's still being tested, so keep backups. <strong>Coming next:</strong> weekly checks with notifications, and backup checks. <strong>Later:</strong> optional AI explanations, using a local or cloud model you choose, and support for more routers. There's no public release yet. The source is currently private and is planned to go public under the AGPL.</p>
+  <p class="status"><strong>Status: alpha.</strong> Ramparo works, but it's still being tested, so keep backups. New features and security improvements are added often. <strong>Coming next:</strong> weekly checks with notifications, and backup checks. <strong>Later:</strong> optional AI explanations, using a local or cloud model you choose, and support for more router brands. There's no public release yet. The source is currently private and is planned to go public under the AGPL.</p>
 </section>
 <figure><picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/overview-dark.png">
@@ -69,7 +69,7 @@
     <div><h3>Defender</h3><p>Core and cloud protection, 18 attack surface reduction rules, protected folders, and threats that still need you.</p></div>
     <div><h3>This PC</h3><p>Firewall, remote access, accounts, device security, local AI servers left open, updates, out-of-support software and new startup items.</p></div>
     <div><h3>Browsers</h3><p>Missing ad blockers, risky or new extensions, and extensions removed from their store.</p></div>
-    <div><h3>Router</h3><p>Whether programs can open ports, on any router. A detailed, read-only audit for UniFi.</p></div>
+    <div><h3>Router</h3><p>Whether programs can open ports, on any router. A detailed, read-only audit for one or more UniFi routers.</p></div>
     <div><h3>Breaches</h3><p>Email addresses, sites and passwords found in known leaks, with a list of what you've dealt with.</p></div>
     <div><h3>Keeping track</h3><p>Reports you can save, the last 52 checks, your own decisions, reminders and to-dos, and a command line version.</p></div>
   </div>
@@ -78,14 +78,14 @@
   <img src="images/check-light.png" width="1280" height="820" alt="One check with example data: LLMNR is on, with what it is now, after the fix and after an undo, the steps Ramparo takes, and its buttons.">
 </picture><figcaption>You see a change before it happens, and what an undo brings back.</figcaption></figure>
   <h2>What is planned</h2>
-  <p>Weekly checks with notifications, backup checks, a check for where a file came from, more fixes, optional AI explanations (local or cloud, your choice) and support for more routers. Checks for drive encryption (BitLocker), Secure Boot and app updates are still being tested. None of these are ready yet. <a href="https://github.com/Clearwall-Labs/ramparo-docs/blob/main/ROADMAP.md">See the full roadmap</a>.</p>
+  <p>Weekly checks with notifications, backup checks, a check for where a file came from, more fixes, optional AI explanations (local or cloud, your choice) and support for more router brands. Checks for drive encryption (BitLocker), Secure Boot and app updates are still being tested. None of these are ready yet. <a href="https://github.com/Clearwall-Labs/ramparo-docs/blob/main/ROADMAP.md">See the full roadmap</a>.</p>
 </section>
 
 <section id="security">
   <h2>How it stays safe</h2>
   <p><strong>The app has no admin rights.</strong> A small separate helper gets them for one job you approve, then closes. It only makes the kinds of change it has built in.</p>
   <p><strong>Undo has limits, and Ramparo says so.</strong> If Windows refuses to take an old value back, for example because of a policy, Ramparo tells you.</p>
-  <p><strong>Honest about its limits.</strong> Ramparo isn't antivirus software and can't guarantee protection. <a href="https://github.com/Clearwall-Labs/ramparo-docs/blob/main/SECURITY-DESIGN.md">How Ramparo stays safe</a> says what it doesn't protect against, and <a href="https://github.com/Clearwall-Labs/ramparo-docs/blob/main/PRIVACY.md">Privacy</a> lists everything it sends and keeps.</p>
+  <p><strong>What it can't do.</strong> Ramparo isn't antivirus software and can't guarantee protection. <a href="https://github.com/Clearwall-Labs/ramparo-docs/blob/main/SECURITY-DESIGN.md">How Ramparo stays safe</a> says what it doesn't protect against, and <a href="https://github.com/Clearwall-Labs/ramparo-docs/blob/main/PRIVACY.md">Privacy</a> lists everything it sends and keeps.</p>
   <p class="warn"><strong>Changing security settings can have side effects.</strong> A stricter setting can stop a program, game or device you rely on. You see every change first and each fix has an undo, but keep backups, and don't use Ramparo on a PC managed by an employer or school. It comes without any warranty.</p>
   <figure><picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/breaches-dark.png">
@@ -97,12 +97,12 @@
   <h2>Project health</h2>
 <!-- project-health:start (filled in by a script) -->
 <ul>
-  <li><strong>543 automated tests pass</strong> (227 for the check engine, fixes and reports, 296 for reading and changing Windows settings, 20 for the window). Last full run: Dec 27, 2026, build 0.1.0-dev.73.</li>
+  <li><strong>581 automated tests pass</strong> (252 for the check engine, fixes and reports, 309 for reading and changing Windows settings, 20 for the window). Last full run: Dec 27, 2026, on commit 79.</li>
   <li><strong>Security tests</strong> ask the code that runs with admin rights for things it must not do: unknown changes, a different place for its undo list, and an undo list someone has edited. It has to refuse them.</li>
   <li><strong>Security tests</strong> hide part of what the checks for Windows updates, saved Wi-Fi networks and startup items need to read, and confirm the result isn't shown as OK.</li>
   <li><strong>Checked on every push to the main version:</strong> the tests, except those that need a real home PC; strict code checks, where every warning counts as an error; code formatting; exact, locked versions of every library; a scan for secrets and private details.</li>
 </ul>
-<p class="small">73 commits since Nov 16, 2026. Last code update: Dec 27, 2026. Figures as of Dec 27, 2026.</p>
+<p class="small">79 commits since Nov 16, 2026. Last code update: Dec 27, 2026. Figures as of Dec 27, 2026.</p>
 <!-- project-health:end -->
 </section>
 
@@ -112,7 +112,7 @@
   <h3>Is it free?</h3><p>Yes, and it will stay free: no paid version, no ads and no account.</p>
   <h3>What do I need to run it?</h3><p>Windows 11 on a 64-bit Intel or AMD PC, and Microsoft's free .NET 10 Desktop Runtime.</p>
   <h3>Does it replace my antivirus?</h3><p>No. It helps you get more out of Microsoft Defender and the other protection you already have.</p>
-  <h3>Which routers does it work with?</h3><p>On any router, it checks whether programs can open ports. A full settings audit works only with UniFi gateways that run UniFi OS, such as a Dream Machine or Cloud Gateway. More routers are planned.</p>
+  <h3>Which routers does it work with?</h3><p>On any router, it checks whether programs can open ports. A full settings audit works only with UniFi gateways that run UniFi OS, such as a Dream Machine or Cloud Gateway. You can add more than one. Other brands are planned.</p>
   <h3>Is it open source?</h3><p>That's the plan. The source is currently private and is planned to go public under the AGPL.</p>
   <h3>Is it made with AI?</h3><p>Mostly, yes. <a href="https://github.com/Clearwall-Labs/ramparo-docs/blob/main/AI-DISCLOSURE.md">What that means</a>.</p>
   <h3>How do I report a security problem?</h3><p><a href="https://github.com/Clearwall-Labs/ramparo-docs/security/advisories/new">Privately, on GitHub</a>.</p>

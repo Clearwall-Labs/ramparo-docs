@@ -16,7 +16,7 @@ It tells you in plain language what matters most, and can fix many PC settings w
 
 No account. No telemetry. No scare tactics.
 
-**Status: alpha.** Ramparo works and is improving fast, but it's still being tested, so keep backups. **Coming next:** weekly checks with notifications, and backup checks. **Later:** optional AI explanations, using a local or cloud model you choose, and support for more routers. There's no public release yet. The source is currently private and is planned to go public under the AGPL.
+**Status: alpha.** Ramparo works, but it's still being tested, so keep backups. New features and security improvements are added often. **Coming next:** weekly checks with notifications, and backup checks. **Later:** optional AI explanations, using a local or cloud model you choose, and support for more router brands. There's no public release yet. The source is currently private and is planned to go public under the AGPL.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/overview-dark.png">
@@ -43,23 +43,23 @@ These work in the current test builds, on Windows 11. The [feature guide](FEATUR
 | **Defender** | Core and cloud protection, 18 attack surface reduction rules, Controlled Folder Access, threats that still need you, scans and scan schedule |
 | **This PC** | Firewall and programs reachable from the network, local AI servers left open, remote access, accounts and admin prompts, device security, Windows Update, out-of-support software, new startup items |
 | **Browsers** | Missing ad blockers, risky and new extensions, extensions removed from their store, secure DNS that skips your filter |
-| **Router** | On any router: whether programs can open ports, and the ports opened through UPnP. On UniFi: updates, threat protection, port forwards, Wi-Fi security, new devices and changed settings |
+| **Router** | On any router: whether programs can open ports, and the ports opened through UPnP. On UniFi: updates, threat protection, port forwards, Wi-Fi security, new devices and changed settings, for one or more routers |
 | **Breaches** | Email addresses and sites you watch, passwords found in known leaks, and what you've already dealt with |
 | **Keeping track** | Reports you can save (most personal details removed), the last 52 checks, your own decisions, reminders and to-dos, and a command line version that never changes a setting |
 
 ## What is planned
 
-Weekly checks with notifications, backup checks, a check for where a file came from, more fixes, optional AI explanations (local or cloud, your choice) and support for more routers. Checks for drive encryption (BitLocker), Secure Boot and app updates are still being tested. None of these are ready yet. The [roadmap](ROADMAP.md) has the full list.
+Weekly checks with notifications, backup checks, a check for where a file came from, more fixes, optional AI explanations (local or cloud, your choice) and support for more router brands. Checks for drive encryption (BitLocker), Secure Boot and app updates are still being tested. None of these are ready yet. The [roadmap](ROADMAP.md) has the full list.
 
 ## Project health
 
 <!-- project-health:start (filled in by a script) -->
-- **543 automated tests pass** (227 for the check engine, fixes and reports, 296 for reading and changing Windows settings, 20 for the window). Last full run: Dec 27, 2026, build 0.1.0-dev.73.
+- **581 automated tests pass** (252 for the check engine, fixes and reports, 309 for reading and changing Windows settings, 20 for the window). Last full run: Dec 27, 2026, on commit 79.
 - **Security tests** ask the code that runs with admin rights for things it must not do: unknown changes, a different place for its undo list, and an undo list someone has edited. It has to refuse them.
 - **Security tests** hide part of what the checks for Windows updates, saved Wi-Fi networks and startup items need to read, and confirm the result isn't shown as OK.
 - **Checked on every push to the main version:** the tests, except those that need a real home PC; strict code checks, where every warning counts as an error; code formatting; exact, locked versions of every library; a scan for secrets and private details.
 
-<sub>73 commits since Nov 16, 2026. Last code update: Dec 27, 2026. Figures as of Dec 27, 2026.</sub>
+<sub>79 commits since Nov 16, 2026. Last code update: Dec 27, 2026. Figures as of Dec 27, 2026.</sub>
 <!-- project-health:end -->
 
 ## Privacy and security

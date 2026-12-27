@@ -1,6 +1,6 @@
 # Every check
 
-Ramparo runs **101 checks**. **38** of them come with a fix that is previewed first and has an undo.
+Ramparo runs **102 checks**. **39** of them come with a fix that is previewed first and has an undo.
 The rest are advice, information, or things only you can change.
 
 - **Importance** is Ramparo's default. You can change it per check in the app.
@@ -9,7 +9,7 @@ The rest are advice, information, or things only you can change.
 
 | Area | Checks | With a fix |
 |---|---|---|
-| [Defender](#defender) | 32 | 26 |
+| [Defender](#defender) | 33 | 27 |
 | [This PC](#this-pc) | 33 | 12 |
 | [Browsers](#browsers) | 6 | 0 |
 | [Router](#router) | 27 | 0 |
@@ -74,6 +74,7 @@ The rest are advice, information, or things only you can change.
 
 | Check | Why it matters | Importance | Fix | Source |
 |---|---|---|---|---|
+| Defender's event log size | Rules in audit mode only record what they would block. When Defender's log is full, Windows overwrites the oldest events, so you can't see what a rule caught during the whole test. | Recommended | Yes | [Link](https://learn.microsoft.com/windows/win32/api/winevt/ne-winevt-evt_channel_config_property_id) |
 | Recent threats | Shows what Defender found in the last 90 days and what it did about it. | Optional |  | [Link](https://learn.microsoft.com/previous-versions/windows/desktop/defender/msft-mpthreatdetection) |
 | Scans | Shows when Defender last scanned the PC and its own scan schedule. Real-time protection checks files as they're used; scans catch what's already on disk. | Optional |  | [Link](https://learn.microsoft.com/previous-versions/windows/desktop/defender/msft-mpcomputerstatus) |
 | Scheduled scan | Real-time protection checks files as they're used; a regular scan catches anything already on disk that slipped past. | Recommended | Yes | [Link](https://learn.microsoft.com/previous-versions/windows/desktop/defender/msft-mppreference) |
@@ -90,7 +91,7 @@ The rest are advice, information, or things only you can change.
 | Guest account disabled | The Guest account lets people use the PC without a password. | Recommended | Yes | [Link](https://learn.microsoft.com/windows-server/identity/ad-ds/manage/understand-security-identifiers) |
 | UAC asks before elevating | If UAC elevates without asking, any program you run as an administrator gets full control of the PC. | Important | Yes | [Link](https://learn.microsoft.com/windows/security/application-security/application-control/user-account-control/settings-and-configuration) |
 | UAC prompts on the secure desktop | The secure desktop dims the screen so other programs can't click or fake the UAC prompt. | Recommended | Yes | [Link](https://learn.microsoft.com/windows/security/application-security/application-control/user-account-control/settings-and-configuration) |
-| User Account Control on | UAC makes programs ask before they get administrator rights, so malware can't silently take over the PC. | Important | Yes | [Link](https://learn.microsoft.com/windows/security/application-security/application-control/user-account-control/settings-and-configuration) |
+| User Account Control on | UAC makes programs ask before they get administrator rights, which makes it harder for malware to take over the PC unnoticed. | Important | Yes | [Link](https://learn.microsoft.com/windows/security/application-security/application-control/user-account-control/settings-and-configuration) |
 
 ### Device security
 

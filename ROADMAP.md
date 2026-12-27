@@ -28,7 +28,7 @@ features that change something get a preview and an undo, like today's.
 - **Optional AI explanations** of what a result means, and answers about your own report. You choose a model that runs on your own PC, or a cloud service with your own key. Off by default, and never able to change settings
 - **A weekly digest of new threats**
 - **File reputation from VirusTotal,** with your own key. Only a file's fingerprint (hash) is sent, never the file. Optionally, a watch on your Downloads folder
-- **Support for more routers,** starting with OPNsense and FRITZ!Box
+- **Support for more router brands,** starting with OPNsense and FRITZ!Box
 - **A list of the devices on your network,** including smart home devices
 - **A disk space helper** that shows what takes up room
 - **Translations**
